@@ -24,8 +24,8 @@ converted from the original BF16 releases for use with ComfyUI GGUF loader nodes
 
 This repository provides GGUF files for two checkpoints of the Krea 2 model family:
 
-- `krea2_raw_bf16-*.gguf` — converted from [krea/Krea-2-Raw](https://huggingface.co/krea/Krea-2-Raw), the base release checkpoint.
-- `krea2_turbo_bf16-*.gguf` — converted from [krea/Krea-2-Turbo](https://huggingface.co/krea/Krea-2-Turbo), the post-trained checkpoint with additional fine-tuning and distillation.
+- `krea2_raw_bf16-*.gguf` - converted from [krea/Krea-2-Raw](https://huggingface.co/krea/Krea-2-Raw), the base release checkpoint.
+- `krea2_turbo_bf16-*.gguf` - converted from [krea/Krea-2-Turbo](https://huggingface.co/krea/Krea-2-Turbo), the post-trained checkpoint with additional fine-tuning and distillation.
 
 Krea 2 is a 12-billion parameter Diffusion Transformer with a novel architecture featuring layerwise and refiner text-fusion blocks. It is not based on Flux or any prior open-weight architecture.
 
@@ -66,20 +66,20 @@ Choose either the Raw or Turbo variant depending on your workflow; they are not 
 
 | Checkpoint | Steps | CFG | Notes |
 |------------|-------|-----|-------|
-| **Turbo** | 4–8 | 0.0 | Distilled; CFG-free. Fast, good for most use cases. |
-| **Raw** | 20–30 | 3.0–7.0 | Full CFG; more controllable, higher inference cost. |
+| **Turbo** | 4-8 | 0.0 | Distilled; CFG-free. Fast, good for most use cases. |
+| **Raw** | 20-30 | 3.0-7.0 | Full CFG; more controllable, higher inference cost. |
 
 The Turbo checkpoint has been post-trained with distillation and runs well at 8 steps with `CFG=1`. The Raw checkpoint behaves like a standard flow-matching DiT and benefits from more steps and positive CFG.
 
 ## When GGUFs Are Worth the Tradeoff
 
-The BF16 source weights for Krea 2 are 26.6 GB each — far beyond what most consumer GPUs can hold entirely in VRAM. GGUFs make sense when:
+The BF16 source weights for Krea 2 are 26.6 GB each - far beyond what most consumer GPUs can hold entirely in VRAM. GGUFs make sense when:
 
-- **Limited VRAM:** Q4_0 at 7.74 GB fits entirely in an 8 GB GPU; Q5_1 at 9.93 GB targets 10–12 GB cards. Running BF16 on these GPUs would require heavy CPU offloading and become impractically slow.
+- **Limited VRAM:** Q4_0 at 7.74 GB fits entirely in an 8 GB GPU; Q5_1 at 9.93 GB targets 10-12 GB cards. Running BF16 on these GPUs would require heavy CPU offloading and become impractically slow.
 - **CPU offload workflows:** If you are already offloading model layers to RAM, GGUF reduces the RAM footprint proportionally alongside VRAM, which is often the actual bottleneck.
 - **Acceptable quality loss at Q5+:** At Q5_0 and above the visual output of Krea 2 is very close to BF16. Q4 levels show mild softening on fine detail but remain usable for most creative tasks.
 
-GGUFs are generally **not** worth it if you have a 24 GB+ GPU and want maximum fidelity — load the FP8 or BF16 source directly in that case.
+GGUFs are generally **not** worth it if you have a 24 GB+ GPU and want maximum fidelity - load the FP8 or BF16 source directly in that case.
 
 ## Download
 
