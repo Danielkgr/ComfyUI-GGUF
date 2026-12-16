@@ -1,11 +1,14 @@
 # ComfyUI-GGUF
-GGUF Quantization support for native ComfyUI models including the custom Q8_CR
 
-> [!NOTE]  
-> This is a fork of the original nodes, updated to support loading Ideogram 4 GGUFs and Krea 2 GGUFs. 
-> To use this maintained fork, clone `https://github.com/molbal/ComfyUI-GGUF`.
+GGUF loaders and conversion tools for ComfyUI diffusion models, encoders, and VAEs.  The fork records a loader fix contributed to the maintained upstream project.
 
-While quantization wasn't feasible for regular UNET models (conv2d), transformer/DiT models such as flux seem less affected by quantization. This allows running it in much lower bits per weight variable bitrate quants on low-end GPUs. For further VRAM savings, a node to load a quantized version of the T5 text encoder is also included.
+## Inference-mode tensor fix
+
+In ComfyUI, querying the dtype of a wrapped GGUF tensor could raise `Inference tensors do not track version counter`.  The fix reads the dtype through PyTorch's base tensor descriptor, avoiding reconstruction of the inference tensor.
+
+[Upstream patch and review](https://github.com/molbal/ComfyUI-GGUF/pull/12) · [Tensor wrapper](ops.py) · [Targeted tests](tests/test_targeted_quantization.py)
+
+For current releases, installation, and model compatibility, see [molbal/ComfyUI-GGUF](https://github.com/molbal/ComfyUI-GGUF).  The reference below describes the converter and loader at this fork's revision.
 
 ## Installation
 
